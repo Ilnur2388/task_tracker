@@ -1,0 +1,111 @@
+---
+openapi: 3.0.1
+info:
+  title: API V1
+  version: v1
+paths:
+  "/api/v1/tasks":
+    get:
+      summary: Список задач
+      tags:
+      - Задачи
+      parameters:
+      - name: status
+        in: query
+        required: false
+        description: Фильтр по статусу
+        schema:
+          type: string
+      - name: from_date
+        in: query
+        required: false
+        description: Начальная дата
+        schema:
+          type: string
+      - name: to_date
+        in: query
+        required: false
+        description: Конечная дата
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Задачи найдены
+    post:
+      summary: Создание задачи
+      tags:
+      - Задачи
+      parameters: []
+      responses:
+        '201':
+          description: Задача создана
+        '422':
+          description: Неверный запрос
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                task:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    description:
+                      type: string
+                    scheduled_at:
+                      type: string
+                      format: date
+                    status:
+                      type: string
+                  required:
+                  - title
+                  - scheduled_at
+  "/api/v1/tasks/{id}":
+    parameters:
+    - name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+    get:
+      summary: Получение информации о задаче
+      tags:
+      - Задачи
+      responses:
+        '200':
+          description: Задача найдена
+    put:
+      summary: Обновление информации о задаче
+      tags:
+      - Задачи
+      parameters: []
+      responses:
+        '200':
+          description: Задача обновлена
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                task:
+                  type: object
+                  properties:
+                    title:
+                      type: string
+                    status:
+                      type: string
+    delete:
+      summary: Удаление задачи
+      tags:
+      - Задачи
+      responses:
+        '204':
+          description: Задача удалена
+servers:
+- url: https://{defaultHost}
+  variables:
+    defaultHost:
+      default: www.example.com
