@@ -15,6 +15,7 @@ class Task < ApplicationRecord
 
   has_many :task_tags, dependent: :destroy
   has_many :tags, through: :task_tags
+  belongs_to :task_schedule, optional: true
 
   validates :title, presence: true
   validates :scheduled_at, presence: true

@@ -10,12 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[7.2].define(version: 2026_06_03_082416) do
+ActiveRecord::Schema[7.2].define(version: 2026_06_05_093741) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "plpgsql"
 
   create_table "tags", force: :cascade do |t|
     t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+  end
+
+  create_table "task_schedules", force: :cascade do |t|
+    t.string "title", null: false
+    t.integer "schedule_type", null: false
+    t.date "start_date", null: false
+    t.integer "interval"
+    t.integer "day_of_month"
+    t.jsonb "custom_dates", default: []
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
@@ -36,10 +47,13 @@ ActiveRecord::Schema[7.2].define(version: 2026_06_03_082416) do
     t.datetime "scheduled_at", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.bigint "task_schedule_id"
     t.index ["scheduled_at"], name: "index_tasks_on_scheduled_at"
     t.index ["status"], name: "index_tasks_on_status"
+    t.index ["task_schedule_id"], name: "index_tasks_on_task_schedule_id"
   end
 
   add_foreign_key "task_tags", "tags"
   add_foreign_key "task_tags", "tasks"
+  add_foreign_key "tasks", "task_schedules"
 end
