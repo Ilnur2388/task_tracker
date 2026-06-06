@@ -1,24 +1,33 @@
-# README
+# Task Tracker
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+Трекер задач на Rails с тегами и периодичностью.
 
-Things you may want to cover:
+## Стек
 
-* Ruby version
+- Ruby 3.4.1
+- Rails 7.2.1
+- PostgreSQL 16
+- Docker / Docker Compose
 
-* System dependencies
+## Локальный запуск
 
-* Configuration
+### Требования
 
-* Database creation
+- Docker
+- Docker Compose
 
-* Database initialization
+### Установка и запуск
 
-* How to run the test suite
+```bash
+# Клонировать репозиторий
+git clone
+cd task_tracker
 
-* Services (job queues, cache servers, search engines, etc.)
+# Запустить контейнеры
+docker-compose up -d --build
 
-* Deployment instructions
+# Создать и настроить базу данных
+docker-compose exec web rails db:create db:migrate db:seed
 
-* ...
+# Проверить что приложение работает
+curl http://localhost:3000/api/v1/tasks
